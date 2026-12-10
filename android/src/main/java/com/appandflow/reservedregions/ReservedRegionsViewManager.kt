@@ -18,12 +18,10 @@ class ReservedRegionsViewManager : ReactViewManager() {
 
   override fun addEventEmitters(reactContext: ThemedReactContext, view: ReactViewGroup) {
     super.addEventEmitters(reactContext, view)
-    (view as ReservedRegionsView).setOnRegionsChangeHandler { source, regions, synchronous ->
+    (view as ReservedRegionsView).setOnRegionsChangeHandler { source, regions ->
       val sourceContext = source.context as ReactContext
       UIManagerHelper.getEventDispatcherForReactTag(sourceContext, source.id)
-        ?.dispatchEvent(
-          RegionsChangeEvent(UIManagerHelper.getSurfaceId(sourceContext), source.id, regions, synchronous),
-        )
+        ?.dispatchEvent(RegionsChangeEvent(UIManagerHelper.getSurfaceId(sourceContext), source.id, regions))
     }
   }
 
