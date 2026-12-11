@@ -47,6 +47,8 @@ function Screen() {
 }
 ```
 
+On Android the first measurement is a regular event, so gated content is not in the provider's first frame. It mounts when React processes that event, which during app start can be a while after the first frame, because the JS thread is busy.
+
 Keep the gate inside a provider that has a size, such as `flex: 1` in a sized parent. If the provider depends on the hidden content for its size, measurement may never complete.
 
 See the [API reference](./api.md) for region types and available props.

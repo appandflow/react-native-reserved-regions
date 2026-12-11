@@ -101,7 +101,8 @@ or moving an ancestor does not trigger a measurement. On iOS, same-frame deliver
 [#58530](https://github.com/react/react-native/pull/58530); see
 [measurement timing](https://rnrr.appandflow.com/docs/platforms#measurement-timing).
 Readiness indicates a completed measurement, not a
-universal first-frame guarantee.
+universal first-frame guarantee. On Android, `ReservedRegionsGate` content is
+never in the provider's first frame.
 
 The [Usage guide](https://rnrr.appandflow.com/docs/usage#wait-before-rendering)
 shows how to wait for the first measurement before rendering content.
