@@ -94,14 +94,15 @@ The library reports geometry and does not reposition content. Normal safe area i
 
 ## Measurement timing
 
-The first measurement requests synchronous delivery; later changes are regular
-events. Android measures after Fabric mounting
+On iOS the first measurement requests synchronous delivery; later changes and all
+Android measurements are regular events. Android measures after Fabric mounting
 and again on its own relayout, fold changes and window inset changes; scrolling
 or moving an ancestor does not trigger a measurement. On iOS, same-frame delivery requires React Native
 [#58530](https://github.com/react/react-native/pull/58530); see
 [measurement timing](https://rnrr.appandflow.com/docs/platforms#measurement-timing).
 Readiness indicates a completed measurement, not a
-universal first-frame guarantee.
+universal first-frame guarantee. On Android, `ReservedRegionsGate` content is
+never in the provider's first frame.
 
 The [Usage guide](https://rnrr.appandflow.com/docs/usage#wait-before-rendering)
 shows how to wait for the first measurement before rendering content.

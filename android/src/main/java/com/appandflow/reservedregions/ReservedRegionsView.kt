@@ -20,7 +20,7 @@ import com.facebook.react.views.view.ReactViewGroup
 import kotlin.math.max
 import kotlin.math.min
 
-internal typealias RegionsChangeHandler = (ReservedRegionsView, List<ReservedRegion>, Boolean) -> Unit
+internal typealias RegionsChangeHandler = (ReservedRegionsView, List<ReservedRegion>) -> Unit
 
 @OptIn(UnstableReactNativeAPI::class)
 class ReservedRegionsView(context: Context) : ReactViewGroup(context), UIManagerListener {
@@ -57,9 +57,10 @@ class ReservedRegionsView(context: Context) : ReactViewGroup(context), UIManager
       uiManager = UIManagerHelper.getUIManagerForReactTag(UIManagerHelper.getReactContext(this), id)
       awaitingFirstMount = true
       // React Native's FabricMountingManager.cpp applies layout before installing a view's event
-      // emitter inside one mount batch, so onLayout cannot dispatch a synchronous event on first
-      // mount; didMountItems is the earliest point after the emitter exists and before the event
-      // beat. It runs for every mount batch in the app, so it is removed after the first delivery.
+      // emitter inside one mount batch; didMountItems is the earliest point after the emitter exists
+      // and before the event beat. It runs for every mount batch in the app, so it is removed after
+      // the first delivery. The event is not synchronous: a synchronous event makes the UI thread
+      // wait for the JS thread, which is busy while the app starts.
       uiManager?.addUIManagerEventListener(this)
       foldingFeatures = emptyList()
       lastRegions = null
@@ -129,7 +130,7 @@ class ReservedRegionsView(context: Context) : ReactViewGroup(context), UIManager
 
     if (regions == lastRegions) return false
     lastRegions = regions
-    handler(this, regions, !hasDispatchedRegions)
+    handler(this, regions)
     hasDispatchedRegions = true
     if (awaitingFirstMount) {
       awaitingFirstMount = false

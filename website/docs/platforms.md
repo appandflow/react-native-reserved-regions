@@ -66,7 +66,7 @@ On Android:
 - A parent view that consumes window insets can prevent cutout updates from reaching the provider.
 - After a provider is detached and reattached, it only measures again if its position or size within its parent, folding features, or cutout changed while detached.
 
-The first measurement requests synchronous delivery to React. Later measurements use regular events. React Native limits synchronous delivery to one event per view and event name per frame, so regular events allow later changes in the same frame to be delivered. Intermediate updates may be combined before JavaScript processes them.
+Every measurement, including the first, is a regular event that React receives at the next event beat. The first is not synchronous because a synchronous event makes the UI thread wait for the JS thread, which stalls the frame for as long as JavaScript is busy, as it is while an app starts. Regular events also let later changes in the same frame be delivered, which React Native's limit of one synchronous event per view and event name per frame would drop. Intermediate updates may be combined before JavaScript processes them.
 
 On iOS, processing the first measurement in the same frame requires [React Native #58530](https://github.com/react/react-native/pull/58530). The example’s React Native `0.88.0-rc.1` does not include it.
 
